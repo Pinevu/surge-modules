@@ -1,0 +1,14 @@
+#!name = Spark Mail 解锁会员
+#!desc = Spark Mail 解锁 Premium 订阅（RevenueCat 响应伪造）· Loon 版 · 脚本与图标自托管
+#!author = yqc007 / Passer_by_yun（脚本）· Pinevu（自托管）
+#!homepage = https://github.com/Pinevu/surge-modules
+#!icon = https://raw.githubusercontent.com/Pinevu/surge-modules/main/spark/icon.png
+#!tag = 解锁工具
+#!system = iOS,iPadOS
+#!date = 2026-12-25
+
+[Script]
+http-response ^https?:\/\/api\.revenuecat\.com\/v1\/(receipts|subscribers\/.{36}|subscribers\/\w{14})$ requires-body=true,script-path=https://raw.githubusercontent.com/Pinevu/surge-modules/main/spark/SparkMailProCrack.js,tag=SparkMail解锁会员
+
+[MitM]
+hostname = api.revenuecat.com

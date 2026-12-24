@@ -50,9 +50,8 @@ const FAKE_PAYLOAD = {
 let body = $response.body;
 try {
   JSON.parse(body);
+  $done({ body: JSON.stringify(FAKE_PAYLOAD) });
 } catch (e) {
   // 非 JSON 响应（错误页 / 空 body）直接放行，避免把 App 弄崩
   $done({});
 }
-
-$done({ body: JSON.stringify(FAKE_PAYLOAD) });
