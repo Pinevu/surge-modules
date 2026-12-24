@@ -2,9 +2,17 @@
 #!desc=自动注入 x-reddit-translations 请求头，开启 Reddit App 内置翻译（脚本自托管）
 #!author=RavelloH（脚本）· Pinevu（自托管）
 #!homepage=https://github.com/Pinevu/surge-modules
+#!tag=工具
+#!loon_version=3.1.7
+
+[Argument]
+enable = switch,true,type=boolean,tag=总开关,desc=关掉后完全不注入
+seo = switch,true,type=boolean,tag=翻译搜索结果页
+lang = select,"zh-hans","zh-hant","ja","ko","en","fr","de","ru",type=string,tag=目标语言
+debug = switch,false,type=boolean,tag=调试日志,desc=在脚本日志里打印每次注入
 
 [Script]
-http-request ^https?:\/\/gql(-fed)?\.reddit\.com script-path=https://raw.githubusercontent.com/Pinevu/surge-modules/main/reddit/RedditTranslate.js, requires-body=false, tag=Reddit自动翻译
+http-request ^https?:\/\/gql(-fed)?\.reddit\.com script-path=https://raw.githubusercontent.com/Pinevu/surge-modules/main/reddit/RedditTranslate.js, requires-body=false, timeout=10, argument=[{enable},{lang},{seo},{debug}], tag=Reddit自动翻译
 
 [Mitm]
 hostname = gql.reddit.com, gql-fed.reddit.com

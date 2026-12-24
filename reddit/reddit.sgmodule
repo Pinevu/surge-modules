@@ -4,9 +4,11 @@
 #!author=RavelloH（脚本）· Pinevu（自托管）
 #!homepage=https://github.com/Pinevu/surge-modules
 #!category=工具
+#!arguments=enable:true, seo:true, lang:zh-hans, debug:false
+#!arguments-desc=enable 总开关，填 true / false。lang 目标语言，可填 zh-hans / zh-hant / ja / ko / en / fr / de / ru。seo 是否连搜索结果页一起翻译，true / false。debug 在脚本日志里打印每次注入，true / false。
 
 [Script]
-Reddit 自动翻译 = type=http-request,pattern=^https?:\/\/gql(-fed)?\.reddit\.com,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/Pinevu/surge-modules/main/reddit/RedditTranslate.js,timeout=10
+Reddit 自动翻译 = type=http-request,pattern=^https?:\/\/gql(-fed)?\.reddit\.com,requires-body=false,max-size=0,script-path=https://raw.githubusercontent.com/Pinevu/surge-modules/main/reddit/RedditTranslate.js,argument=enable={{{enable}}}|seo={{{seo}}}|lang={{{lang}}}|debug={{{debug}}},timeout=10
 
 [MITM]
 hostname = %APPEND% gql.reddit.com, gql-fed.reddit.com
