@@ -15,6 +15,7 @@
 | Loon | Spark Mail 解锁会员 | 同上（Loon 写法，共用同一份脚本） | [spark.plugin](https://raw.githubusercontent.com/Pinevu/surge-modules/main/spark/spark.plugin) |
 | Surge | Reddit 自动翻译 | 注入 `x-reddit-translations` 请求头，开启 Reddit App 内置翻译 | [reddit.sgmodule](https://raw.githubusercontent.com/Pinevu/surge-modules/main/reddit/reddit.sgmodule) |
 | Loon | Reddit 自动翻译 | 同上（Loon 写法，共用同一份脚本） | [reddit.plugin](https://raw.githubusercontent.com/Pinevu/surge-modules/main/reddit/reddit.plugin) |
+| Surge | 高德地图去广告 | 开屏 / 首页 / 搜索 / 打车 / 地点推荐广告净化（Body Rewrite JQ + Map Local + 脚本） | [amap.sgmodule](https://raw.githubusercontent.com/Pinevu/surge-modules/main/amap/amap.sgmodule) |
 
 <details>
 <summary>Surge 一键安装链接</summary>
@@ -22,6 +23,7 @@
 ```
 surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FPinevu%2Fsurge-modules%2Fmain%2Fspark%2Fspark.sgmodule
 surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FPinevu%2Fsurge-modules%2Fmain%2Freddit%2Freddit.sgmodule
+surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FPinevu%2Fsurge-modules%2Fmain%2Famap%2Famap.sgmodule
 ```
 
 </details>
@@ -54,11 +56,17 @@ reddit/
 ├── reddit.sgmodule         # Surge 模块（带参数表）
 ├── reddit.plugin           # Loon 插件（带开关 / 下拉）
 └── RedditTranslate.js      # 请求头注入脚本（Surge / Loon 共用同一份）
+
+amap/
+├── amap.sgmodule           # Surge 模块（Rule + Body Rewrite JQ + Map Local + Script）
+├── Amap_remove_ads.js      # 响应改写脚本（自托管，2026-03-09 版）
+└── icon.png                # 图标
 ```
 
 ## 说明
 
 - 需要开启 MITM 并信任证书（Surge 会提示），模块已用 `%APPEND%` 追加 hostname，不会覆盖你已有的 MITM 列表。
+- 高德地图去广告用到 Body Rewrite（JQ），需要 Surge iOS 5.14+ / Mac 5.9+；`extended-matching,pre-matching` 规则需要 iOS 5.14+。
 - 想改脚本：直接改对应目录下的 `.js` 后推送到 `main`，模块/插件用 raw 地址拉取，重新加载即生效（Surge / Loon 同时生效）。
 - Reddit 翻译的语言建议直接用参数面板切换，不必改脚本；脚本里也兼容无参数直跑（默认 zh-hans）。
 - 脚本源自 RavelloH 的 gist，此处仅做自托管、参数化与适配；解锁类脚本仅供学习交流，请勿用于商业用途，支持正版。
